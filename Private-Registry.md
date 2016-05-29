@@ -41,7 +41,53 @@ for i in $(curl -sS master.mesos:5050/slaves | jq '.slaves[] | .hostname' | tr -
 
 ```
 
-### Deploy the registry
+### Deploy the registry with the following configuration
 ```
-
+{
+  "id": "/registry",
+  "cmd": null,
+  "cpus": 0.5,
+  "mem": 128,
+  "disk": 0,
+  "instances": 1,
+  "container": {
+    "type": "DOCKER",
+    "volumes": [
+      {
+        "containerPath": "/certs/",
+        "hostPath": "/etc/privateregistry/certs/",
+        "mode": "RO"
+      }
+    ],
+    "docker": {
+      "image": "registry:2",
+      "network": "BRIDGE",
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "hostPort": 0,
+          "servicePort": 10000,
+          "protocol": "tcp",
+          "labels": {
+            "VIP_0": "192.168.0.1:443"
+          }
+        }
+      ],
+      "privileged": false,
+      "parameters": [],
+      "forcePullImage": false
+    }
+  },
+  "env": {
+    "REGISTRY_HTTP_TLS_CERTIFICATE": "/certs/domain.crt",
+    "REGISTRY_HTTP_TLS_KEY": "/certs/domain.key"
+  },
+  "portDefinitions": [
+    {
+      "port": 10000,
+      "protocol": "tcp",
+      "labels": {}
+    }
+  ]
+}
 ```
