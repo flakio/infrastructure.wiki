@@ -25,7 +25,7 @@ openssl req -config ./openssl.cnf -newkey rsa:2048 -nodes -keyout domain.key -x5
 ```
 for i in $(curl -sS master.mesos:5050/slaves | jq '.slaves[] | .hostname' | tr -d '"'); do ssh "$i" -oStrictHostKeyChecking=no "sudo mkdir --parent /etc/privateregistry/certs/"; done
 
-for i in $(curl -sS master.mesos:5050/slaves | jq '.slaves[] | .hostname' | tr -d '"'); do scp -o StrictHostKeyChecking=no ./domain.key "$i":~/domain.crt; done
+for i in $(curl -sS master.mesos:5050/slaves | jq '.slaves[] | .hostname' | tr -d '"'); do scp -o StrictHostKeyChecking=no ./domain.key "$i":~/domain.*; done
 
 for i in $(curl -sS master.mesos:5050/slaves | jq '.slaves[] | .hostname' | tr -d '"'); do ssh "$i" -oStrictHostKeyChecking=no "sudo mv ./domain.* /etc/privateregistry/certs/"; done
 
