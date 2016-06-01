@@ -49,7 +49,9 @@ for i in $MESOS_AGENTS; do ssh "$i" -oStrictHostKeyChecking=no "sudo systemctl r
 ```
 STORAGE_ACCOUNT_NAME=$(grep com\.netflix\.exhibitor\.azure\.account-name /opt/mesosphere/etc/exhibitor.properties | cut -d = -f 2-)
 
+STORAGE_ACCOUNT_KEY=$(grep com\.netflix\.exhibitor\.azure\.account-key /opt/mesosphere/etc/exhibitor.properties | cut -d = -f 2-)
 
+read -r -d '' MARATHON_REGISTRY << EOM
 {
   "id": "/registry",
   "cmd": null,
@@ -101,4 +103,8 @@ STORAGE_ACCOUNT_NAME=$(grep com\.netflix\.exhibitor\.azure\.account-name /opt/me
     }
   ]
 }
+EOM
+
+curl -Ss -XPOST master.mesos/marathon/v2/app --data '$MARATHON_REGISTRY' -H "Content-Type:application/json"
+
 ```
