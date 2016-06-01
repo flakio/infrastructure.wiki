@@ -89,7 +89,7 @@ read -r -d '' MARATHON_REGISTRY << EOM
   },
   "env": {
     "REGISTRY_HTTP_TLS_CERTIFICATE": "/certs/domain.crt",
-    "REGISTRY_HTTP_TLS_KEY": "/certs/domain.key"
+    "REGISTRY_HTTP_TLS_KEY": "/certs/domain.key",
     "REGISTRY_STORAGE": "azure",
     "REGISTRY_STORAGE_AZURE_ACCOUNTNAME": "$STORAGE_ACCOUNT_NAME",
     "REGISTRY_STORAGE_AZURE_ACCOUNTKEY": "$STORAGE_ACCOUNT_KEY",
@@ -105,6 +105,6 @@ read -r -d '' MARATHON_REGISTRY << EOM
 }
 EOM
 
-curl -Ss -XPOST master.mesos/marathon/v2/app --data '$MARATHON_REGISTRY' -H "Content-Type:application/json"
+curl -Ss -XPOST master.mesos/marathon/v2/apps -d "$MARATHON_REGISTRY" -H "Content-Type:application/json"
 
 ```
