@@ -47,6 +47,9 @@ for i in $MESOS_AGENTS; do ssh "$i" -oStrictHostKeyChecking=no "sudo systemctl r
 
 ### Deploy the registry with the following configuration
 ```
+STORAGE_ACCOUNT_NAME=$(grep com\.netflix\.exhibitor\.azure\.account-name /opt/mesosphere/etc/exhibitor.properties | cut -d = -f 2-)
+
+
 {
   "id": "/registry",
   "cmd": null,
@@ -85,6 +88,10 @@ for i in $MESOS_AGENTS; do ssh "$i" -oStrictHostKeyChecking=no "sudo systemctl r
   "env": {
     "REGISTRY_HTTP_TLS_CERTIFICATE": "/certs/domain.crt",
     "REGISTRY_HTTP_TLS_KEY": "/certs/domain.key"
+    "REGISTRY_STORAGE": "azure",
+    "REGISTRY_STORAGE_AZURE_ACCOUNTNAME": "$STORAGE_ACCOUNT_NAME",
+    "REGISTRY_STORAGE_AZURE_ACCOUNTKEY": "$STORAGE_ACCOUNT_KEY",
+    "REGISTRY_STORAGE_AZURE_CONTAINER": "registry"
   },
   "portDefinitions": [
     {
