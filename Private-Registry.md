@@ -13,11 +13,17 @@ sudo apt-get -y install jq
 
 ```
 
-### Create a self signed certificate (Using VIP)
+### Create a self-signed certificate (Using VIP)
 ```
 cp /usr/lib/ssl/openssl.cnf ./openssl.cnf
 sed -i "/\[ v3_ca \]/a subjectAltName = IP:192.168.0.1" ./openssl.cnf
 openssl req -config ./openssl.cnf -newkey rsa:2048 -nodes -keyout domain.key -x509 -days 365 -out domain.crt -subj "/C=US/ST=WA/L=Mill Creek/O=Flak.IO/CN=192.168.0.1"
+
+```
+
+### Create a self-signed certificate
+```
+openssl req -config ./openssl.cnf -newkey rsa:2048 -nodes -keyout domain.key -x509 -days 365 -out domain.crt -subj "/C=US/ST=WA/L=Mill Creek/O=Flak.IO/CN=reg.flak.io"
 
 ```
 
